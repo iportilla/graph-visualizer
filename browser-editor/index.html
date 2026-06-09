@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph Visualizer — Browser Edition</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar__group">
+      <button id="select-mode" class="toolbtn is-active">Select</button>
+      <button id="add-node">Add Node</button>
+      <button id="connect-mode">Connect</button>
+      <button id="delete-mode">Delete</button>
+    </div>
+
+    <div class="toolbar__group">
+      <button id="fit-view">Fit</button>
+      <button id="load-sample">Load Sample</button>
+      <button id="clear-graph">Clear</button>
+    </div>
+
+    <div class="toolbar__group">
+      <button id="import-json">Import JSON</button>
+      <button id="export-json">Export JSON</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-shell">
+      <svg id="graph-canvas" role="img" aria-label="Browser-based graph editor">
+        <defs>
+          <pattern id="grid-pattern" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"></path>
+          </pattern>
+          <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+            <path d="M 0 0 L 12 6 L 0 12 z"></path>
+          </marker>
+        </defs>
+
+        <rect id="canvas-background" x="-4000" y="-4000" width="8000" height="8000" fill="url(#grid-pattern)"></rect>
+        <g id="viewport">
+          <g id="edges-layer"></g>
+          <g id="edge-preview-layer"></g>
+          <g id="nodes-layer"></g>
+        </g>
+      </svg>
+    </section>
+
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Stats</h2>
+        <dl class="stats">
+          <div><dt>Nodes</dt><dd id="node-count">0</dd></div>
+          <div><dt>Edges</dt><dd id="edge-count">0</dd></div>
+          <div><dt>Mode</dt><dd id="mode-label">select</dd></div>
+          <div><dt>Zoom</dt><dd id="zoom-label">100%</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2>Properties</h2>
+        <div id="empty-selection" class="empty-state">Select a node or edge to edit it.</div>
+
+        <div id="node-properties" class="editor-section is-hidden">
+          <div class="field">
+            <label for="node-id">Node ID</label>
+            <input id="node-id" type="text" disabled>
+          </div>
+          <div class="field">
+            <label for="node-label">Label</label>
+            <input id="node-label" type="text" placeholder="Node label">
+          </div>
+          <div class="field field--split">
+            <div>
+              <label for="node-color">Color</label>
+              <input id="node-color" type="color">
+            </div>
+            <div>
+              <label for="node-radius">Radius</label>
+              <input id="node-radius" type="number" min="12" max="80" step="1">
+            </div>
+          </div>
+          <div class="field field--split">
+            <div>
+              <label for="node-x">X</label>
+              <input id="node-x" type="number" step="1">
+            </div>
+            <div>
+              <label for="node-y">Y</label>
+              <input id="node-y" type="number" step="1">
+            </div>
+          </div>
+          <button id="delete-node" class="danger">Delete node</button>
+        </div>
+
+        <div id="edge-properties" class="editor-section is-hidden">
+          <div class="field">
+            <label for="edge-id">Edge ID</label>
+            <input id="edge-id" type="text" disabled>
+          </div>
+          <div class="field">
+            <label for="edge-label">Label</label>
+            <input id="edge-label" type="text" placeholder="Edge label">
+          </div>
+          <div class="field">
+            <label>Connection</label>
+            <div id="edge-ends" class="readonly"></div>
+          </div>
+          <button id="delete-edge" class="danger">Delete edge</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Shortcuts</h2>
+        <ul class="shortcuts">
+          <li>Esc: return to select mode</li>
+          <li>Delete/Backspace: remove selection</li>
+          <li>Mouse wheel: zoom</li>
+          <li>Drag blank space: pan</li>
+          <li>Drag a node: move it</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="status-bar" class="status-bar">Ready</footer>
+
+  <input id="file-input" type="file" accept="application/json" hidden>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
