@@ -173,12 +173,12 @@ The force-directed layout runs at ~60 fps using `after(16, ...)` and applies two
 ```mermaid
 flowchart LR
     A([Every 16 ms]) --> B{sim_active?}
-    B -- Yes --> C[Reset forces\nfx = fy = 0]
+    B -- Yes --> C["Reset forces<br/>fx = fy = 0"]
     B -- No  --> G
-    C --> D[Repulsion\nall node pairs\nF = k ÷ d²]
-    D --> E[Spring attraction\nalong each edge\nF = k × Δd]
-    E --> F[Integrate velocity\nvx += fx · damping\nx  += vx]
-    F --> G[_draw canvas]
+    C --> D["Repulsion<br/>all node pairs<br/>F = k / d²"]
+    D --> E["Spring attraction<br/>along each edge<br/>F = k × delta-d"]
+    E --> F["Integrate velocity<br/>vx += fx · damping<br/>x  += vx"]
+    F --> G["_draw canvas"]
     G --> A
 ```
 
@@ -221,16 +221,16 @@ The app maintains two coordinate spaces and translates between them on every eve
 
 ```mermaid
 flowchart LR
-    subgraph World["🌐 World Space"]
-        W["Node positions\n(x, y) — float, unbounded"]
+    subgraph World["World Space"]
+        W["Node positions<br/>(x, y) — float, unbounded"]
     end
 
-    subgraph Canvas["🖥️ Canvas Space"]
-        C["Pixel positions\n(cx, cy) — screen pixels"]
+    subgraph CanvasSpace["Canvas Space"]
+        C["Pixel positions<br/>(cx, cy) — screen pixels"]
     end
 
-    W -- "cx = x·scale + offset_x\ncy = y·scale + offset_y" --> C
-    C -- "x = (cx − offset_x) / scale\ny = (cy − offset_y) / scale" --> W
+    W -- "cx = x·scale + offset_x" --> C
+    C -- "x = (cx - offset_x) / scale" --> W
 ```
 
 Zooming keeps the cursor fixed by updating `offset_x/y` after adjusting `scale`.
@@ -243,26 +243,26 @@ The **🖼 Save PNG** toolbar button renders the full graph to a high-resolution
 
 ```mermaid
 flowchart TD
-    CLICK["🖼 Save PNG clicked"] --> PILLOW{Pillow\ninstalled?}
+    CLICK["Save PNG clicked"] --> PILLOW{Pillow<br/>installed?}
 
-    PILLOW -- No --> WARN["⚠️ Show install prompt\npip install Pillow"]
+    PILLOW -- No --> WARN["Show install prompt<br/>pip install Pillow"]
 
-    PILLOW -- Yes --> PAUSE["Pause physics\nFreeze current frame"]
-    PAUSE --> DIALOG["📁 File save dialog\nchoose output path"]
+    PILLOW -- Yes --> PAUSE["Pause physics<br/>Freeze current frame"]
+    PAUSE --> DIALOG["File save dialog<br/>choose output path"]
     DIALOG --> CANCEL{Cancelled?}
     CANCEL -- Yes --> RESUME["Resume physics"]
 
-    CANCEL -- No --> GRAB["Strategy 1\nImageGrab.grab\nPixel-perfect screen capture\nmacOS · Windows"]
+    CANCEL -- No --> GRAB["Strategy 1<br/>ImageGrab.grab<br/>Pixel-perfect screen capture<br/>macOS / Windows"]
     GRAB --> GRABOK{Success?}
-    GRABOK -- Yes --> SAVE1["💾 Save PNG\n144 dpi"]
+    GRABOK -- Yes --> SAVE1["Save PNG<br/>144 dpi"]
 
-    GRABOK -- No --> RENDER["Strategy 2\nOff-screen re-render\nImageDraw on PIL.Image\nCross-platform fallback"]
+    GRABOK -- No --> RENDER["Strategy 2<br/>Off-screen re-render<br/>ImageDraw on PIL.Image<br/>Cross-platform fallback"]
     RENDER --> GRID["Draw grid"]
-    GRID --> EDGES["Draw edges\n+ arrowheads\n+ edge labels"]
-    EDGES --> NODES["Draw nodes\n+ glow rings\n+ text labels"]
-    NODES --> SAVE2["💾 Save PNG\n144 dpi  ·  2× scale"]
+    GRID --> EDGES["Draw edges<br/>+ arrowheads + edge labels"]
+    EDGES --> NODES["Draw nodes<br/>+ glow rings + text labels"]
+    NODES --> SAVE2["Save PNG<br/>144 dpi · 2x scale"]
 
-    SAVE1 --> TOAST["✅ Success toast\npath + file size KB"]
+    SAVE1 --> TOAST["Success toast<br/>path + file size KB"]
     SAVE2 --> TOAST
     TOAST --> RESUME
 ```
@@ -272,23 +272,23 @@ flowchart TD
 ```mermaid
 flowchart LR
     subgraph Input["Input — world coords"]
-        N["Node list\n(x, y, color, label, radius)"]
-        E["Edge list\n(src, dst, label)"]
+        N["Node list<br/>(x, y, color, label, radius)"]
+        E["Edge list<br/>(src, dst, label)"]
     end
 
     subgraph Transform["Coordinate transform"]
-        BB["Compute bounding box\nminx · maxx · miny · maxy"]
-        SC["Apply 2× scale\n+ padding 60 px"]
+        BB["Compute bounding box<br/>minx · maxx · miny · maxy"]
+        SC["Apply 2x scale<br/>+ padding 60 px"]
     end
 
     subgraph Render["PIL ImageDraw layers"]
-        G["1. Grid lines\nCANVAS_BG fill"]
-        EL["2. Edge lines\n+ polygon arrowheads\n+ edge labels"]
-        NL["3. Node ellipses\n  glow ring → fill → outline\n  text label (Helvetica / DejaVu)"]
+        G["1. Grid lines<br/>CANVAS_BG fill"]
+        EL["2. Edge lines<br/>+ polygon arrowheads<br/>+ edge labels"]
+        NL["3. Node ellipses<br/>glow ring — fill — outline<br/>text label (Helvetica / DejaVu)"]
     end
 
     subgraph Output["Output"]
-        PNG["PNG file\n144 dpi · RGB"]
+        PNG["PNG file<br/>144 dpi · RGB"]
     end
 
     Input --> Transform --> Render --> Output
@@ -298,12 +298,12 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["Try system font\n/System/Library/Fonts/Helvetica.ttc"] --> B{found?}
-    B -- Yes --> USE["Use TrueType\nfont_size = 12 × scale"]
-    B -- No  --> C["Try DejaVuSans-Bold.ttf\n(bundled with Pillow)"]
+    A["Try system font<br/>Helvetica.ttc"] --> B{found?}
+    B -- Yes --> USE["Use TrueType<br/>font_size = 12 x scale"]
+    B -- No  --> C["Try DejaVuSans-Bold.ttf<br/>bundled with Pillow"]
     C --> D{found?}
     D -- Yes --> USE
-    D -- No  --> E["PIL default bitmap font\n(always available)"]
+    D -- No  --> E["PIL default bitmap font<br/>always available"]
     E --> USE
 ```
 
@@ -314,14 +314,16 @@ flowchart LR
 Graphs can be saved and loaded via **💾 Export / 📂 Import**:
 
 ```mermaid
-graph LR
-    subgraph JSON File
-        N["nodes[ ]\n  id, x, y\n  label, color"]
-        E["edges[ ]\n  id, src, dst\n  label"]
-    end
+flowchart LR
+    APP["GraphApp"] -- export --> N
+    APP -- export --> E
+    N -- import --> APP
+    E -- import --> APP
 
-    APP[GraphApp] -- export --> JSON File
-    JSON File     -- import --> APP
+    subgraph JSONFILE["JSON File"]
+        N["nodes<br/>id · x · y · label · color"]
+        E["edges<br/>id · src · dst · label"]
+    end
 ```
 
 **Example file:**
@@ -362,23 +364,21 @@ graph LR
 ## 🖥️ UI Layout
 
 ```mermaid
-graph TD
-    subgraph Window["Application Window  1280 × 800"]
-        TB["🔧 Toolbar\n➕ Add  🔗 Connect  🗑 Delete  📐 Layout  ⏸ Pause  🔍 Fit  📂 Import  💾 Export"]
-        subgraph Main["Main Area"]
-            CV["🖼️ Canvas\nGrid · Edges · Nodes · Arrows"]
-            subgraph SP["Side Panel  220 px"]
-                ST["📊 Stats\nNodes / Edges / Zoom / Sim"]
-                PR["📋 Properties\nSelected node details"]
-                MM["🗺️ Mini-map\nViewport overview"]
-                PH["⚙️ Physics Sliders\nRepulsion · Spring"]
-            end
+flowchart TD
+    subgraph Window["Application Window 1280x800"]
+        TB["Toolbar<br/>Add · Connect · Delete · Layout · Pause · Fit · Import · Export · PNG"]
+        CV["Canvas<br/>Grid · Edges · Nodes · Arrows"]
+        subgraph SP["Side Panel 220px"]
+            ST["Stats<br/>Nodes / Edges / Zoom / Sim"]
+            PR["Properties<br/>Selected node details"]
+            MM["Mini-map<br/>Viewport overview"]
+            PH["Physics Sliders<br/>Repulsion · Spring"]
         end
-        SB["ℹ️ Status Bar\nMode hints · hover info"]
+        SB["Status Bar<br/>Mode hints · hover info"]
     end
 
-    TB --> Main
-    Main --> SB
+    TB --> CV
+    CV --> SB
 ```
 
 ---
@@ -389,26 +389,26 @@ graph TD
 
 ```mermaid
 flowchart TD
-    START(["./setup.sh [--dev] [--run]"]) --> OS["Detect OS\nmacOS · Debian · RHEL · Alpine"]
-    OS --> PYCHECK{"Python 3.8+\navailable?"}
+    START(["setup.sh"]) --> OS["Detect OS<br/>macOS · Debian · RHEL · Alpine"]
+    OS --> PYCHECK{"Python 3.8+<br/>available?"}
 
-    PYCHECK -- No --> PYINST["Auto-install Python\nbrew / apt / dnf / apk"]
+    PYCHECK -- No --> PYINST["Auto-install Python<br/>brew / apt / dnf / apk"]
     PYINST --> TKCHECK
-    PYCHECK -- Yes --> TKCHECK{"tkinter\nimportable?"}
+    PYCHECK -- Yes --> TKCHECK{"tkinter<br/>importable?"}
 
-    TKCHECK -- No --> TKINST["Auto-install system lib\nbrew install python-tk@3.x\napt-get install python3-tk\ndnf install python3-tkinter\napk add py3-tkinter"]
+    TKCHECK -- No --> TKINST["Auto-install system lib<br/>brew install python-tk<br/>apt-get install python3-tk<br/>dnf install python3-tkinter<br/>apk add py3-tkinter"]
     TKINST --> VENV
-    TKCHECK -- Yes --> VENV["Create .venv\npython -m venv .venv"]
+    TKCHECK -- Yes --> VENV["Create .venv<br/>python -m venv .venv"]
 
-    VENV --> PIP["Upgrade pip\npip install --upgrade pip"]
-    PIP --> REQ["pip install -r requirements.txt\n→ installs Pillow"]
+    VENV --> PIP["Upgrade pip"]
+    PIP --> REQ["pip install -r requirements.txt<br/>installs Pillow"]
 
-    DEV{"--dev flag?"} --> |Yes| DEVPKG["pip install\nblack flake8 mypy pytest pyinstaller"]
-    REQ --> DEV
+    REQ --> DEV{"--dev flag?"}
+    DEV -- Yes --> DEVPKG["pip install<br/>black flake8 mypy pytest pyinstaller"]
     DEVPKG --> VERIFY
-    DEV --> |No| VERIFY["Verify imports\nimport tkinter, PIL ..."]
+    DEV -- No --> VERIFY["Verify imports<br/>tkinter · PIL"]
 
-    VERIFY --> DONE["✅ Setup complete\nsource .venv/bin/activate"]
+    VERIFY --> DONE["Setup complete<br/>source .venv/bin/activate"]
     DONE --> RUN{"--run flag?"}
     RUN -- Yes --> LAUNCH["python graph_visualizer.py"]
     RUN -- No  --> EXIT(["Exit"])
@@ -417,37 +417,42 @@ flowchart TD
 ### Dependencies
 
 ```mermaid
-graph LR
-    subgraph stdlib["🐍 Python stdlib\n(always available)"]
-        TK["tkinter\nGUI framework"]
-        MATH["math · colorsys\ncoordinate maths"]
-        JSON["json\nImport / Export"]
-        OS["os · random · time"]
+flowchart LR
+    APP["graph_visualizer.py"]
+
+    subgraph stdlib["Python stdlib — always available"]
+        TK["tkinter<br/>GUI framework"]
+        MATH["math · colorsys<br/>coordinate maths"]
+        JSONM["json<br/>Import / Export"]
+        OSM["os · random · time"]
     end
 
-    subgraph optional["📦 pip install (optional)"]
-        PIL["Pillow ≥ 10\nPNG export\nImageDraw · ImageGrab"]
-        BLACK["black\nFormatter"]
-        FLAKE["flake8\nLinter"]
-        MYPY["mypy\nType checker"]
-        PYTEST["pytest\nTests"]
+    subgraph optional["pip install — optional"]
+        PIL["Pillow >= 10<br/>PNG export<br/>ImageDraw · ImageGrab"]
+        BLACK["black<br/>Formatter"]
+        FLAKE["flake8<br/>Linter"]
+        MYPY["mypy<br/>Type checker"]
+        PYTEST["pytest<br/>Tests"]
     end
 
-    APP["graph_visualizer.py"] --> stdlib
-    APP -. "PNG export\n(graceful no-op if absent)" .-> PIL
+    APP --> TK
+    APP --> MATH
+    APP --> JSONM
+    APP --> OSM
+    APP -. "PNG export<br/>graceful no-op if absent" .-> PIL
 ```
 
 ### Makefile targets
 
 ```mermaid
-graph LR
-    M(["make"]) --> S["setup\ncreate venv + install deps"]
-    M --> D["dev\n+ black flake8 mypy pytest"]
-    M --> R["run\nlaunch app"]
-    M --> C["check\nformat + lint + typecheck"]
-    M --> DO["docker\nbuild image"]
-    M --> U["up\ndocker compose → :6080"]
-    M --> CL["clean\nremove .venv + caches"]
+flowchart LR
+    M(["make"]) --> S["setup<br/>create venv + install deps"]
+    M --> D["dev<br/>+ black flake8 mypy pytest"]
+    M --> R["run<br/>launch app"]
+    M --> C["check<br/>format + lint + typecheck"]
+    M --> DO["docker<br/>build image"]
+    M --> U["up<br/>docker compose :6080"]
+    M --> CL["clean<br/>remove .venv + caches"]
 ```
 
 ---
@@ -455,14 +460,16 @@ graph LR
 ## 🎨 Theme Palette
 
 ```mermaid
-graph LR
-    A["#0f0f1a\nCanvas BG"]:::dark
-    B["#1a1a2e\nApp BG"]:::dark
-    C["#16213e\nPanel BG"]:::panel
-    D["#0f3460\nAccent"]:::accent
-    E["#4a4a8a\nEdge"]:::edge
-    F["#8888ff\nEdge Hover"]:::hover
-    G["#ffdd57\nSelected"]:::sel
+flowchart LR
+    A["#0f0f1a<br/>Canvas BG"]:::dark
+    B["#1a1a2e<br/>App BG"]:::dark
+    C["#16213e<br/>Panel BG"]:::panel
+    D["#0f3460<br/>Accent"]:::accent
+    E["#4a4a8a<br/>Edge"]:::edge
+    F["#8888ff<br/>Edge Hover"]:::hover
+    G["#ffdd57<br/>Selected"]:::sel
+
+    A --- B --- C --- D --- E --- F --- G
 
     classDef dark   fill:#0f0f1a,color:#aaa,stroke:#333
     classDef panel  fill:#16213e,color:#aaa,stroke:#333
@@ -478,16 +485,16 @@ graph LR
 
 ```mermaid
 flowchart TD
-    A[Want to extend?] --> B{What kind?}
-    B --> C[New node shape]
-    B --> D[Custom layout algorithm]
-    B --> E[Different data source]
-    B --> F[New visual style]
+    A["Want to extend?"] --> B{What kind?}
+    B --> C["New node shape"]
+    B --> D["Custom layout algorithm"]
+    B --> E["Different data source"]
+    B --> F["New visual style"]
 
-    C --> C1["Override _draw_node\nUse canvas.create_polygon\nor create_image"]
-    D --> D1["Subclass Physics\nOverride step method\ne.g. hierarchical / radial"]
-    E --> E1["Add _import_* method\nParse CSV / GraphML / Cypher\nPopulate self.nodes + self.edges"]
-    F --> F1["Change BG / PANEL_BG\nNODE_PALETTES constants\nat top of file"]
+    C --> C1["Override _draw_node<br/>Use canvas.create_polygon<br/>or create_image"]
+    D --> D1["Subclass Physics<br/>Override step method<br/>e.g. hierarchical / radial"]
+    E --> E1["Add _import_* method<br/>Parse CSV / GraphML / Cypher<br/>Populate self.nodes + self.edges"]
+    F --> F1["Change BG / PANEL_BG<br/>NODE_PALETTES constants<br/>at top of file"]
 ```
 
 ---
@@ -501,16 +508,15 @@ The app runs inside a headless container using a virtual display stack, exposed 
 ### Container Architecture
 
 ```mermaid
-graph TD
-    subgraph Container["🐳 Docker Container"]
-        direction TB
-        SUP["supervisord\nProcess Manager"]
+flowchart TD
+    subgraph Container["Docker Container"]
+        SUP["supervisord<br/>Process Manager"]
 
-        SUP -->|"priority 1"| XVF["Xvfb :99\nVirtual Framebuffer\n1280×800×24"]
-        SUP -->|"priority 2"| OB["Openbox\nWindow Manager"]
-        SUP -->|"priority 3"| VNC["x11vnc\nVNC Server\n:5900"]
-        SUP -->|"priority 4"| NOVNC["noVNC + websockify\nHTTP Bridge\n:6080"]
-        SUP -->|"priority 5"| APP["graph_visualizer.py\nTkinter GUI\nDISPLAY=:99"]
+        SUP -->|"priority 1"| XVF["Xvfb :99<br/>Virtual Framebuffer<br/>1280x800x24"]
+        SUP -->|"priority 2"| OB["Openbox<br/>Window Manager"]
+        SUP -->|"priority 3"| VNC["x11vnc<br/>VNC Server :5900"]
+        SUP -->|"priority 4"| NOVNC["noVNC + websockify<br/>HTTP Bridge :6080"]
+        SUP -->|"priority 5"| APP["graph_visualizer.py<br/>Tkinter GUI<br/>DISPLAY=:99"]
 
         XVF -.->|"renders to"| OB
         OB  -.->|"renders to"| APP
@@ -518,10 +524,9 @@ graph TD
         VNC -.->|"websocket"| NOVNC
     end
 
-    BROWSER["🌐 Browser\nhttp://vm-ip:6080"] -->|"HTTP / WebSocket"| NOVNC
-    VNCC["🖥️ VNC Client\nvm-ip:5900"]       -->|"RFB protocol"| VNC
-
-    VOL["💾 Volume\ngraph_data"] <-->|"JSON files"| APP
+    BROWSER["Browser<br/>http://vm-ip:6080"] -->|"HTTP / WebSocket"| NOVNC
+    VNCC["VNC Client<br/>vm-ip:5900"]        -->|"RFB protocol"| VNC
+    VOL["Volume<br/>graph_data"]             <-->|"JSON files"| APP
 ```
 
 ### Startup Sequence
@@ -561,19 +566,19 @@ sequenceDiagram
 ### File Structure
 
 ```mermaid
-graph LR
-    subgraph Repo["📁 visualizer/"]
-        PY["graph_visualizer.py\nApplication code"]
-        RQ["requirements.txt\nPillow + optional dev tools"]
-        PV[".python-version\nPins Python 3.11"]
-        SH["setup.sh\nCross-platform bootstrap"]
-        MK["Makefile\nOne-command workflows"]
-        DF["Dockerfile\nImage definition"]
-        DC["docker-compose.yml\nOrchestration"]
+flowchart LR
+    subgraph Repo["visualizer/"]
+        PY["graph_visualizer.py<br/>Application code"]
+        RQ["requirements.txt<br/>Pillow + optional dev tools"]
+        PV[".python-version<br/>Pins Python 3.11"]
+        SH["setup.sh<br/>Cross-platform bootstrap"]
+        MK["Makefile<br/>One-command workflows"]
+        DF["Dockerfile<br/>Image definition"]
+        DC["docker-compose.yml<br/>Orchestration"]
         DI[".dockerignore"]
-        EP["entrypoint.sh\nBoot script"]
+        EP["entrypoint.sh<br/>Boot script"]
         subgraph cfg["config/"]
-            SC["supervisord.conf\nProcess definitions"]
+            SC["supervisord.conf<br/>Process definitions"]
         end
         RM["README.md"]
     end
@@ -619,14 +624,14 @@ docker run -d \
 
 ```mermaid
 flowchart TD
-    A([SSH into VM]) --> B[Install Docker & Compose]
-    B --> C[Clone / upload repo]
+    A([SSH into VM]) --> B["Install Docker and Compose"]
+    B --> C["Clone / upload repo"]
     C --> D["docker compose up -d --build"]
     D --> E{Firewall open?}
-    E -- No  --> F["Open port 6080\n(and optionally 5900)"]
+    E -- No  --> F["Open port 6080<br/>and optionally 5900"]
     F --> G
-    E -- Yes --> G["Browse to\nhttp://vm-ip:6080"]
-    G --> H["🎉 Graph Visualizer\nlive in browser"]
+    E -- Yes --> G["Browse to<br/>http://vm-ip:6080"]
+    G --> H["Graph Visualizer<br/>live in browser"]
 ```
 
 **Firewall rules to open** (port 5900 optional — VNC client only):
@@ -644,14 +649,14 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    BROWSER["Browser"] -->|HTTPS :443| NGINX["Nginx\nReverse Proxy\n+ TLS termination"]
-    NGINX -->|HTTP :6080| NOVNC["noVNC\ncontainer"]
+    BROWSER["Browser"] -->|"HTTPS :443"| NGINX["Nginx<br/>Reverse Proxy<br/>TLS termination"]
+    NGINX -->|"HTTP :6080"| NOVNC["noVNC<br/>container"]
 
-    subgraph Recommendations
-        A["Set strong VNC_PASSWORD env var"]
-        B["Put noVNC behind Nginx + Let's Encrypt"]
-        C["Restrict port 5900 to VPN / localhost only"]
-        D["Use Docker secrets for passwords"]
+    subgraph Recommendations["Recommendations"]
+        R1["Set strong VNC_PASSWORD env var"]
+        R2["Put noVNC behind Nginx + TLS"]
+        R3["Restrict port 5900 to VPN only"]
+        R4["Use Docker secrets for passwords"]
     end
 ```
 
@@ -681,10 +686,10 @@ server {
 
 ```mermaid
 flowchart LR
-    HC["Docker HEALTHCHECK\nGET /index.html :6080\nevery 15s"] --> OK{200 OK?}
-    OK -- Yes --> HEALTHY["✅ healthy"]
-    OK -- No  --> RETRY["retry × 3\nthen unhealthy"]
-    RETRY --> RS["Docker restarts\ncontainer\n(restart: unless-stopped)"]
+    HC["Docker HEALTHCHECK<br/>GET /index.html :6080<br/>every 15s"] --> OK{200 OK?}
+    OK -- Yes --> HEALTHY["healthy"]
+    OK -- No  --> RETRY["retry x3<br/>then unhealthy"]
+    RETRY --> RS["Docker restarts container<br/>restart: unless-stopped"]
 ```
 
 ```bash
