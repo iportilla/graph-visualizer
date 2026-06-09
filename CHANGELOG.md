@@ -8,6 +8,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Browser-native graph editor in `browser-editor/`
+  - Separate HTML, CSS, JS, and sample-data folders
+  - Static browser editing with add / connect / delete / import / export
+  - Local persistence via `localStorage`
+  - `make browser` target to serve the new version on `localhost:8000`
+
 ---
 
 ## [1.2.0] — 2026-06-09

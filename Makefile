@@ -13,6 +13,7 @@
 #   make docker     build Docker image
 #   make up         docker compose up
 #   make down       docker compose down
+#   make browser    serve browser editor on localhost:8000
 #   make help       show this message
 # ─────────────────────────────────────────────────────────────
 
@@ -23,6 +24,7 @@ PY         := $(VENV_BIN)/python
 PIP        := $(VENV_BIN)/pip
 APP        := graph_visualizer.py
 IMAGE      := graph-visualizer
+BROWSER_DIR := browser-editor
 
 .DEFAULT_GOAL := help
 
@@ -70,6 +72,11 @@ docker:          ## Build Docker image
 up:              ## Start with docker compose (browser → http://localhost:6080)
 	docker compose up -d --build
 	@echo "✓  Open http://localhost:6080 in your browser"
+
+.PHONY: browser
+browser:         ## Serve the browser editor on http://localhost:8000
+	@echo "▶  Serving browser editor at http://localhost:8000"
+	@python3 -m http.server 8000 --directory $(BROWSER_DIR)
 
 .PHONY: down
 down:            ## Stop docker compose

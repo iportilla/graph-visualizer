@@ -11,6 +11,16 @@ A **Neo4j Desktop–style** interactive node-edge graph visualizer built with Py
 Drag nodes, connect them, tune physics, export to JSON or PNG — all in a dark, glowing UI.  
 Runs locally, inside Docker, or on any cloud VM accessible via browser (noVNC).
 
+## 🌐 Browser edition
+
+The repo now includes a separate browser-native version in [`browser-editor/`](browser-editor/). It keeps the graph editing flow in a standalone static web app, uses the same JSON schema, and saves browser state locally.
+
+```bash
+make browser
+# or
+python3 -m http.server 8000 --directory browser-editor
+```
+
 ---
 
 ## ✨ Features at a Glance
@@ -48,6 +58,7 @@ python3 graph_visualizer.py
 ```
 graph-visualizer/
 ├── graph_visualizer.py       # Application (single file, no framework)
+├── browser-editor/           # Browser-native graph editor
 ├── requirements.txt          # Pillow + optional dev tools
 ├── .python-version           # Pins Python 3.11 (pyenv / mise)
 ├── setup.sh                  # Cross-platform bootstrap script

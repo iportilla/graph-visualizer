@@ -49,6 +49,7 @@ graphs/
 *.json
 # Keep the sample if ever committed
 !samples/**
+!browser-editor/data/**
 
 # ── OS artefacts ──────────────────────────────────────────────
 .DS_Store

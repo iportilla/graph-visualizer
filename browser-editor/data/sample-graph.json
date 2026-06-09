@@ -1,0 +1,14 @@
+{
+  "nodes": [
+    { "id": 1, "x": 220, "y": 220, "label": "Alice", "color": "#4f8cff", "radius": 30 },
+    { "id": 2, "x": 480, "y": 180, "label": "Bob", "color": "#f05d6c", "radius": 30 },
+    { "id": 3, "x": 620, "y": 400, "label": "Carol", "color": "#57c07a", "radius": 30 },
+    { "id": 4, "x": 320, "y": 480, "label": "Docs", "color": "#f2aa4c", "radius": 30 }
+  ],
+  "edges": [
+    { "id": 1, "src": 1, "dst": 2, "label": "KNOWS" },
+    { "id": 2, "src": 2, "dst": 3, "label": "REVIEWS" },
+    { "id": 3, "src": 1, "dst": 4, "label": "USES" },
+    { "id": 4, "src": 4, "dst": 3, "label": "LINKS" }
+  ]
+}

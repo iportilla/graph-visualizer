@@ -1,0 +1,270 @@
+:root {
+  --bg: #101624;
+  --panel: #16213e;
+  --panel-2: #0f172d;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #e8ecff;
+  --muted: #8f99c9;
+  --accent: #4f8cff;
+  --danger: #f05d6c;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #16213e, var(--bg));
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1b2a52, #13203c);
+  color: var(--text);
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: rgba(79, 140, 255, 0.6);
+}
+
+button.is-active {
+  background: linear-gradient(180deg, #3569d8, #2349a2);
+  border-color: rgba(79, 140, 255, 0.85);
+}
+
+button.danger {
+  background: linear-gradient(180deg, #51202a, #33161c);
+  border-color: rgba(240, 93, 108, 0.45);
+}
+
+input {
+  width: 100%;
+  background: #0f172d;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+}
+
+input[type="color"] {
+  padding: 0;
+  min-height: 38px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(10, 16, 30, 0.92);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.toolbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  min-height: calc(100vh - 120px);
+}
+
+.canvas-shell {
+  min-height: 0;
+}
+
+#graph-canvas {
+  width: 100%;
+  height: calc(100vh - 120px);
+  display: block;
+  background: radial-gradient(circle at center, #0f1730, #09101c 70%);
+  cursor: crosshair;
+}
+
+.sidebar {
+  border-left: 1px solid var(--line);
+  background: rgba(8, 13, 25, 0.88);
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.panel {
+  background: rgba(16, 24, 45, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stats dt {
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.field--split {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.readonly,
+.empty-state {
+  color: var(--muted);
+  background: #0f172d;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.shortcuts {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.status-bar {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 1rem;
+  background: rgba(10, 16, 30, 0.96);
+  color: var(--muted);
+}
+
+.is-hidden {
+  display: none;
+}
+
+.node {
+  cursor: pointer;
+}
+
+.node circle {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 10px rgba(79, 140, 255, 0.2));
+}
+
+.node text {
+  fill: white;
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: rgba(7, 10, 20, 0.82);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.edge {
+  cursor: pointer;
+}
+
+.edge line {
+  stroke-linecap: round;
+}
+
+.edge text {
+  fill: #dce6ff;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.node.is-selected circle {
+  stroke: #ffdd57;
+  stroke-width: 4;
+}
+
+.edge.is-selected line {
+  stroke: #ffdd57;
+  stroke-width: 4;
+}
+
+.edge-preview {
+  pointer-events: none;
+}
+
+.edge-preview line {
+  stroke: rgba(120, 165, 255, 0.9);
+  stroke-dasharray: 8 7;
+  stroke-width: 3;
+}
+
+.edge-preview circle {
+  fill: rgba(120, 165, 255, 0.95);
+}
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  #graph-canvas {
+    height: 64vh;
+  }
+}
