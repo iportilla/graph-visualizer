@@ -1,6 +1,6 @@
 # 🕸️ Graph Visualizer
 
-[![CI](https://github.com/your-username/graph-visualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/graph-visualizer/actions/workflows/ci.yml)
+[![CI](https://github.com/iportilla/graph-visualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/iportilla/graph-visualizer/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.8%20%7C%203.9%20%7C%203.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org/)
 [![Pillow](https://img.shields.io/badge/Pillow-optional%20PNG%20export-green)](https://pillow.readthedocs.io/)
 [![Docker](https://img.shields.io/badge/docker-noVNC%20%3A6080-2496ED?logo=docker)](https://www.docker.com/)
