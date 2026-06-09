@@ -1,0 +1,77 @@
+# ─────────────────────────────────────────────────────────────
+# Graph Visualizer — .gitignore
+# ─────────────────────────────────────────────────────────────
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments ──────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env/
+
+# ── Distribution / packaging ──────────────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+MANIFEST
+wheels/
+
+# ── Testing & coverage ────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── Type checking ─────────────────────────────────────────────
+.mypy_cache/
+
+# ── Linting ───────────────────────────────────────────────────
+.flake8
+.ruff_cache/
+
+# ── PyInstaller ───────────────────────────────────────────────
+*.spec
+dist/
+build/
+
+# ── Exported files (user-generated, not source) ───────────────
+graphs/
+*.png
+*.json
+# Keep the sample if ever committed
+!samples/**
+
+# ── OS artefacts ──────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Editor ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# ── Docker volumes & runtime ──────────────────────────────────
+docker-volumes/
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/

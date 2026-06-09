@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────
+# Graph Visualizer — Python dependencies
+# ─────────────────────────────────────────────────────────────
+# Core application:
+#   All modules (tkinter, math, json, random, colorsys, time)
+#   are part of the Python standard library — no pip packages
+#   are required to run graph_visualizer.py.
+#
+# NOTE: tkinter is stdlib but requires a *system* library.
+#   • macOS  : ships with python.org installers; brew installs
+#              include it via `brew install python-tk@3.x`
+#   • Ubuntu / Debian : sudo apt-get install python3-tk
+#   • RHEL / CentOS   : sudo dnf install python3-tkinter
+#   • Alpine (Docker) : apk add py3-tkinter tk-dev
+#   setup.sh handles this automatically per-platform.
+# ─────────────────────────────────────────────────────────────
+
+# ── Runtime optional: PNG export ─────────────────────────────
+# Enables the "Save PNG" toolbar button.
+# Without this, the button shows an install prompt.
+Pillow>=10.0
+
+# ── Optional: development & code-quality tools ───────────────
+# Uncomment to install dev extras inside the venv:
+#
+# black>=24.0          # code formatter
+# flake8>=7.0          # linter
+# mypy>=1.9            # type checker
+# pytest>=8.0          # test runner
+# pyinstaller>=6.0     # build standalone executable
